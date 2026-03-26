@@ -1,0 +1,106 @@
+{
+  "manifest_version": 3,
+  "name": "Live_Sgf_Downloader",
+  "version": "0.3.0",
+  "description": "日本棋院・19x19.com・野狐围棋からSGFを保存（Alt+S対応）。Edge用。",
+  "permissions": [
+    "downloads",
+    "scripting",
+    "storage",
+    "tabs"
+  ],
+  "host_permissions": [
+    "https://*.19x19.com/*",
+    "https://19x19.com/*",
+    "https://api.19x19.com/*",
+    "https://u-gen.nihonkiin.or.jp/*",
+    "https://www.19x19.com/*",
+    "https://foxwq.com/*",
+    "https://www.foxwq.com/*"
+  ],
+  "optional_host_permissions": [
+    "https://*.19x19.com/*",
+    "https://19x19.com/*",
+    "https://api.19x19.com/*",
+    "https://u-gen.nihonkiin.or.jp/*",
+    "https://www.19x19.com/*",
+    "https://foxwq.com/*",
+    "https://www.foxwq.com/*"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "action": {
+    "default_title": "Live_Sgf_Downloader",
+    "default_popup": "popup.html"
+  },
+  "options_page": "options.html",
+  "commands": {
+    "save-sgf": {
+      "suggested_key": {
+        "default": "Alt+S"
+      },
+      "description": "Save SGF from viewer"
+    }
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://u-gen.nihonkiin.or.jp/kifu_new/live/viewer.asp*"
+      ],
+      "js": [
+        "content.js"
+      ],
+      "run_at": "document_idle"
+    },
+    {
+      "matches": [
+        "https://*.19x19.com/*"
+      ],
+      "js": [
+        "content.js"
+      ],
+      "run_at": "document_idle"
+    },
+    {
+      "matches": [
+        "https://*.19x19.com/*"
+      ],
+      "all_frames": true,
+      "js": [
+        "list_19x19_content.js"
+      ],
+      "run_at": "document_idle"
+    },
+    {
+      "matches": [
+        "https://u-gen.nihonkiin.or.jp/*"
+      ],
+      "js": [
+        "list_ugen_content.js"
+      ],
+      "run_at": "document_idle",
+      "all_frames": true
+    },
+    {
+      "matches": [
+        "https://foxwq.com/qipu/newlist/*",
+        "https://www.foxwq.com/qipu/newlist/*"
+      ],
+      "js": [
+        "foxwq_content.js"
+      ],
+      "run_at": "document_idle"
+    },
+    {
+      "matches": [
+        "https://foxwq.com/qipu*",
+        "https://www.foxwq.com/qipu*"
+      ],
+      "js": [
+        "list_foxwq_content.js"
+      ],
+      "run_at": "document_idle"
+    }
+  ]
+}

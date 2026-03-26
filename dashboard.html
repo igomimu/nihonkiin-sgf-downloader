@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8" />
+  <title>SGF一覧</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      font-family: system-ui, -apple-system, sans-serif;
+      background: #1a1a2e;
+      color: #eee;
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      padding: 24px 12px;
+    }
+    #app {
+      width: 100%;
+      min-width: 400px;
+      max-width: 600px;
+    }
+    header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 16px;
+    }
+    header h1 {
+      font-size: 18px;
+      font-weight: 600;
+    }
+    .header-actions {
+      display: flex;
+      gap: 8px;
+    }
+    .btn {
+      padding: 6px 12px;
+      border: none;
+      border-radius: 6px;
+      font-size: 13px;
+      cursor: pointer;
+      transition: opacity 0.15s;
+    }
+    .btn:hover { opacity: 0.85; }
+    .btn:disabled { opacity: 0.4; cursor: default; }
+    .btn-primary { background: #1e88e5; color: #fff; }
+    .btn-secondary { background: #444; color: #eee; }
+    .btn-sm {
+      padding: 3px 8px;
+      font-size: 12px;
+      border-radius: 4px;
+    }
+    .section {
+      margin-bottom: 20px;
+    }
+    .section-title {
+      font-size: 14px;
+      font-weight: 600;
+      margin-bottom: 8px;
+      color: #aaa;
+    }
+    .game-list {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .game-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+      padding: 8px 10px;
+      background: #16213e;
+      border-radius: 6px;
+      font-size: 13px;
+      line-height: 1.5;
+    }
+    .game-date {
+      flex-shrink: 0;
+      color: #888;
+      font-size: 12px;
+      min-width: 46px;
+    }
+    .game-badge {
+      flex-shrink: 0;
+      font-size: 11px;
+      font-weight: 600;
+      padding: 1px 6px;
+      border-radius: 3px;
+      color: #fff;
+    }
+    .badge-19x19 { background: #1e88e5; }
+    .badge-foxwq { background: #e53935; }
+    .game-info {
+      flex: 1;
+      min-width: 0;
+    }
+    .game-event {
+      font-weight: 500;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .game-players {
+      font-size: 12px;
+      color: #bbb;
+    }
+    .game-result {
+      font-size: 11px;
+      color: #888;
+    }
+    .game-dl {
+      flex-shrink: 0;
+      align-self: center;
+    }
+    .spinner {
+      display: inline-block;
+      width: 14px;
+      height: 14px;
+      border: 2px solid #444;
+      border-top-color: #eee;
+      border-radius: 50%;
+      animation: spin 0.6s linear infinite;
+    }
+    @keyframes spin { to { transform: rotate(360deg); } }
+    .loading-row {
+      text-align: center;
+      padding: 16px;
+      color: #666;
+      font-size: 13px;
+    }
+    .error-msg {
+      color: #e53935;
+      font-size: 13px;
+      padding: 8px;
+    }
+    .empty-msg {
+      color: #666;
+      font-size: 13px;
+      padding: 8px;
+      text-align: center;
+    }
+    .dl-status {
+      font-size: 11px;
+      color: #4caf50;
+      margin-top: 4px;
+    }
+  </style>
+</head>
+<body>
+  <div id="app">
+    <header>
+      <h1>SGF一覧</h1>
+      <div class="header-actions">
+        <button id="btnRefresh" class="btn btn-secondary">更新</button>
+        <button id="btnDownloadAll" class="btn btn-primary">全てDL</button>
+      </div>
+    </header>
+    <div id="liveSection" class="section" style="display:none">
+      <div class="section-title">&#9679; LIVE</div>
+      <div id="liveList" class="game-list"></div>
+    </div>
+    <div id="recentSection" class="section">
+      <div class="section-title">&#128203; 最近の対局</div>
+      <div id="recentList" class="game-list">
+        <div class="loading-row"><span class="spinner"></span> 読み込み中...</div>
+      </div>
+    </div>
+    <div id="dlStatus" class="dl-status"></div>
+  </div>
+  <script src="dashboard.js"></script>
+</body>
+</html>
